@@ -8,31 +8,30 @@
 
 https://github.com/user-attachments/assets/760708b3-42b8-4ddf-bed1-c452ce05ba5f
 
-## Запуск на этом компьютере
+## Быстрый старт
 
-Открой `run.command`, затем перейди на <http://127.0.0.1:8765>.
-Скрипт использует существующее окружение и модель Vosk из `voice_assistant`. Это удобный локальный запуск для автора; на другом компьютере настрой переменные ниже.
+Нужны Python 3.11+ и [Ollama](https://ollama.com) (приложение или `ollama serve`).
 
-## Переносимый запуск
-
-Нужен Python 3.11+ и работающая Ollama:
-
-```sh
+```bash
 ollama pull qwen2.5:3b
-ollama serve
-```
 
-В другом терминале:
-
-```sh
-python3 -m venv .venv
-source .venv/bin/activate
+git clone https://github.com/kirimusha/Lyre.git
+cd Lyre
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-export LYRE_VOSK_MODEL="/полный/путь/vosk-model-small-ru-0.22"
 python server.py
 ```
 
-Модель Vosk не входит в исходники. Для текстового диалога установка голосовых библиотек и модели не нужна. Ollama должна уже работать; если приложение Ollama запущено, отдельный `ollama serve` не требуется.
+Открой http://127.0.0.1:8765. Текстовый диалог уже работает.
+
+### Голосовой ввод (по желанию)
+
+Скачай [русскую модель Vosk](https://alphacephei.com/vosk/models) (`vosk-model-small-ru-0.22`), укажи путь и перезапусти сервер:
+
+```bash
+export LYRE_VOSK_MODEL="/полный/путь/vosk-model-small-ru-0.22"
+python server.py
+```
 
 ## Сценарий
 
