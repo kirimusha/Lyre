@@ -1,0 +1,4 @@
+# Core application uses only Python standard library (Python >= 3.11).
+# Optional local voice input, inherited from voice_assistant:
+vosk>=0.3.44
+sounddevice>=0.5.0
